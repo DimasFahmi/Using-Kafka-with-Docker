@@ -1,0 +1,29 @@
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_DATA_DIR: /data
+      ZOOKEEPER_LOG_DIR: /datalog
+    ports:
+      - "2181:2181"
+    volumes:
+      - zookeeper-data:/data
+      - zookeeper-datalog:/datalog
+      - zookeeper-secrets:/etc/zookeeper/secrets
+      - zookeeper-internal-data:/var/lib/zookeeper/data
+      - zookeeper-internal-log:/var/lib/zookeeper/log
+    networks:
+      - kafka-net
+
+volumes:
+  zookeeper-data:
+  zookeeper-datalog:
+  zookeeper-secrets:
+  zookeeper-internal-data:
+  zookeeper-internal-log:
+
+networks:
+  kafka-net:
+    external: true
